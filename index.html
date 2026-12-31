@@ -1,0 +1,2445 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>翔頂・二十四節氣追香慢食卡｜咖啡 × 85%機能黑巧 × 80號聞香瓶</title>
+  <meta name="description" content="結合台灣二十四節氣、翔頂現役 10 支真實熟豆、80 號酒鼻子聞香瓶與 85% 低糖機能黑巧慢食含化體驗的互動抽卡。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --page-bg: #f3efe8;
+      --page-bg-soft: #faf7f2;
+      --surface: rgba(255, 253, 249, 0.9);
+      --surface-solid: #fffdf9;
+      --ink: #2a211b;
+      --muted: #65564a;
+      --line: rgba(101, 86, 74, 0.2);
+      --accent: #6e472d;
+      --accent-dark: #472c1a;
+      --accent-gold: #b08952;
+      --accent-sage: #4f6d5c;
+      --accent-berry: #8d4b52;
+      --accent-slate: #4d6478;
+      --shadow-soft: 0 18px 42px rgba(48, 33, 22, 0.12);
+      --shadow-card: 0 24px 50px rgba(48, 33, 22, 0.18);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+
+      /* Dynamic card variables */
+      --front-top: #f2ebe1;
+      --front-bottom: #e3d5c5;
+      --card-accent: #7a543a;
+      --card-tag-bg: rgba(122, 84, 58, 0.12);
+      --card-tag-ink: #5a3c28;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(196, 173, 141, 0.28), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(143, 171, 152, 0.24), transparent 34%),
+        radial-gradient(circle at 80% 88%, rgba(181, 128, 118, 0.18), transparent 38%),
+        linear-gradient(180deg, var(--page-bg-soft) 0%, var(--page-bg) 100%);
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+      overflow-x: hidden;
+    }
+
+    .serif {
+      font-family: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 16px 56px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      background: rgba(110, 71, 45, 0.08);
+      border: 1px solid rgba(110, 71, 45, 0.18);
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 5.4vw, 38px);
+      line-height: 1.28;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .header p {
+      margin: 0 auto;
+      max-width: 620px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* Main Mode Switcher Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px auto 20px;
+      padding: 6px;
+      background: rgba(255, 253, 249, 0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      width: fit-content;
+      max-width: 100%;
+      backdrop-filter: blur(8px);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 10px 20px;
+      min-height: 44px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-dark);
+      color: #fffdf9;
+      box-shadow: 0 6px 16px rgba(71, 44, 26, 0.22);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--surface-solid);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(48, 33, 22, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(48, 33, 22, 0.12);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fffdf9;
+    }
+
+    .btn-ritual {
+      background: linear-gradient(135deg, #c69f68 0%, #9f753e 100%);
+      border-color: #9f753e;
+      color: #fffdf9;
+    }
+
+    .btn-today {
+      background: linear-gradient(135deg, #5d7d6a 0%, #44604f 100%);
+      border-color: #44604f;
+      color: #fffdf9;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 253, 249, 0.85);
+      color: var(--ink);
+    }
+
+    /* Status & Bloom Ritual Stage */
+    .status-box {
+      text-align: center;
+      min-height: 28px;
+      margin-bottom: 14px;
+    }
+
+    .status-text {
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .ritual-stage {
+      display: none;
+      max-width: 380px;
+      margin: 12px auto 0;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(176, 137, 82, 0.35);
+      box-shadow: 0 10px 26px rgba(48, 33, 22, 0.08);
+    }
+
+    .ritual-stage.is-visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .beans-row {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 12px;
+    }
+
+    .ritual-bean {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #8e6142 0%, #4e311d 68%, #2e1b0f 100%);
+      border: 2px solid #d4b483;
+      color: #fdf6e9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 6px 16px rgba(48, 33, 22, 0.24), inset 0 1px 4px rgba(255, 255, 255, 0.2);
+      position: relative;
+    }
+
+    .ritual-bean::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(253, 246, 233, 0.38);
+      pointer-events: none;
+    }
+
+    .ritual-bean.is-spinning {
+      animation: beanSpin 0.85s ease-in-out infinite;
+    }
+
+    @keyframes beanSpin {
+      0% { transform: rotateY(0deg) translateY(0); }
+      25% { transform: rotateY(180deg) translateY(-10px); }
+      50% { transform: rotateY(360deg) translateY(0); }
+      75% { transform: rotateY(540deg) translateY(-6px); }
+      100% { transform: rotateY(720deg) translateY(0); }
+    }
+
+    .breath-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(110, 71, 45, 0.14);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .breath-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #5d7d6a 0%, #c69f68 55%, #7a4c2d 100%);
+      transition: width 0.25s linear;
+    }
+
+    .ritual-caption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* 3D Card Stage */
+    .scene {
+      width: 100%;
+      max-width: 440px;
+      height: 700px;
+      margin: 8px auto 16px;
+      perspective: 1600px;
+      -webkit-perspective: 1600px;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .card:focus-visible {
+      outline: 3px solid var(--accent-gold);
+      outline-offset: 6px;
+      border-radius: var(--radius-lg);
+    }
+
+    .card.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      border: 1px solid rgba(90, 68, 52, 0.16);
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 17px;
+      border: 1.5px solid var(--card-accent);
+      background: rgba(255, 253, 249, 0.42);
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Front Face */
+    .card-front {
+      background: linear-gradient(170deg, var(--front-top) 0%, var(--front-bottom) 100%);
+      z-index: 2;
+      pointer-events: auto;
+    }
+
+    .card.is-flipped .card-front {
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ornament {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.24;
+      color: var(--card-accent);
+    }
+
+    .ornament-tr { top: 8px; right: 10px; width: 92px; height: 92px; }
+    .ornament-bl { bottom: 6px; left: 8px; width: 106px; height: 106px; }
+    .ornament-tl { top: 76px; left: -12px; width: 70px; height: 70px; opacity: 0.16; }
+
+    .front-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid var(--card-accent);
+      color: var(--card-tag-ink);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-season {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--card-tag-ink);
+      background: var(--card-tag-bg);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .front-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding: 10px 4px;
+    }
+
+    .solar-icon-wrap {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.78);
+      border: 1.5px solid var(--card-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 32px;
+      box-shadow: 0 8px 20px rgba(48, 33, 22, 0.08);
+    }
+
+    .term-name {
+      margin: 0;
+      font-size: clamp(44px, 11vw, 56px);
+      line-height: 1.15;
+      letter-spacing: 0.14em;
+      padding-left: 0.14em;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .term-date {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .front-divider {
+      width: 64px;
+      height: 1.5px;
+      background: var(--card-accent);
+      margin: 20px auto;
+      opacity: 0.65;
+    }
+
+    .front-phrase {
+      margin: 0;
+      font-size: clamp(20px, 5vw, 24px);
+      line-height: 1.65;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .front-aroma-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 22px;
+    }
+
+    .aroma-chip {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(110, 71, 45, 0.24);
+      color: var(--ink);
+    }
+
+    .front-bottom {
+      position: relative;
+      z-index: 2;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(90, 68, 52, 0.28);
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .front-bottom strong {
+      color: var(--ink);
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .flip-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--card-tag-ink);
+      opacity: 0.85;
+      letter-spacing: 0.06em;
+    }
+
+    /* Back Face */
+    .card-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #fcfaf6 0%, #f1ebe1 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .card.is-flipped .card-back {
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .card-back .card-inner {
+      background: rgba(255, 255, 255, 0.55);
+      border-color: var(--card-accent);
+      padding: 16px 16px 14px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(110, 71, 45, 0.28) transparent;
+    }
+
+    .back-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(90, 68, 52, 0.16);
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .back-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .back-subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .back-icon {
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Vertical Poetic Box */
+    .vertical-box {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--card-tag-bg);
+      border: 1px solid rgba(90, 68, 52, 0.14);
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .vertical-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .vertical-tag {
+      writing-mode: vertical-rl;
+      -webkit-writing-mode: vertical-rl;
+      text-orientation: upright;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 8px 4px;
+      border-radius: 8px;
+      background: var(--accent-dark);
+      color: #fffdf9;
+      flex-shrink: 0;
+      line-height: 1.2;
+    }
+
+    .vertical-quote {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .back-section {
+      margin-bottom: 11px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgba(255, 253, 249, 0.88);
+      border: 1px solid rgba(90, 68, 52, 0.14);
+      flex-shrink: 0;
+    }
+
+    .back-section-title {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--card-tag-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .back-section-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .bean-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .geisha-note {
+      margin-top: 6px;
+      font-size: 12.5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(176, 137, 82, 0.15);
+      color: #5b3e18;
+      font-weight: 500;
+    }
+
+    /* Clickable Aroma Bottle Tags inside Card Back */
+    .bottle-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .bottle-link {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      min-height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(110, 71, 45, 0.28);
+      background: #f8f2e8;
+      color: var(--accent-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .bottle-link:hover {
+      background: var(--accent-dark);
+      color: #fffdf9;
+    }
+
+    .bottle-plain {
+      font-size: 12.5px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      background: rgba(90, 68, 52, 0.08);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Sensory Meters (inspired by plain-language tasting notes) */
+    .specs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .spec-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(71, 44, 26, 0.08);
+      color: var(--accent-dark);
+    }
+
+    .meters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px 12px;
+      margin-top: 8px;
+    }
+
+    .meter-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .meter-bar {
+      height: 6px;
+      background: rgba(90, 68, 52, 0.14);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .meter-bar span {
+      display: block;
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--card-accent);
+    }
+
+    /* Interactive Tasting Checklist */
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .check-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(90, 68, 52, 0.25);
+      background: #fffdf9;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .check-chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .check-chip.is-checked {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #fffdf9;
+      font-weight: 600;
+    }
+
+    .back-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(90, 68, 52, 0.22);
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* Card Action Buttons */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* Secondary Panels (History + 24 Overview + Footer) */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(48, 33, 22, 0.06);
+      backdrop-filter: blur(8px);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .history-empty {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .history-pill {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(110, 71, 45, 0.24);
+      background: #faf5ec;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .history-pill:hover,
+    .history-pill.is-active {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fffdf9;
+    }
+
+    /* 24 Solar Terms Grid Drawer */
+    .toggle-btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: #fffdf9;
+      color: var(--accent-dark);
+      cursor: pointer;
+    }
+
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .terms-grid[hidden] {
+      display: none;
+    }
+
+    .term-tile {
+      appearance: none;
+      font-family: inherit;
+      text-align: left;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #fffdf9;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .term-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 6px 14px rgba(48, 33, 22, 0.08);
+    }
+
+    .term-tile.is-current {
+      border: 2px solid var(--accent-dark);
+      background: #f5ede0;
+    }
+
+    .term-tile-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .term-tile-name {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+
+    .term-tile-bean {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Aroma 80 Lookup Tab */
+    .aroma-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--line);
+      background: #fffdf9;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(110, 71, 45, 0.12);
+    }
+
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .cat-chip {
+      appearance: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      min-height: 36px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: #fffdf9;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+      color: #fffdf9;
+    }
+
+    .cat-chip.is-fault-chip.active {
+      background: #8a3f3b;
+      border-color: #8a3f3b;
+    }
+
+    .aroma-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+
+    .aroma-card {
+      background: #fffdf9;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .aroma-card.is-fault {
+      background: #fcf4f3;
+      border-color: rgba(138, 63, 59, 0.3);
+    }
+
+    .aroma-card.is-highlighted {
+      border: 2.5px solid var(--accent-gold);
+      background: #fdf6e6;
+      box-shadow: 0 8px 22px rgba(176, 137, 82, 0.25);
+      animation: pulseHighlight 1.2s ease 2;
+    }
+
+    @keyframes pulseHighlight {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .aroma-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .aroma-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-dark);
+      color: #fffdf9;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .aroma-card.is-fault .aroma-num {
+      background: #8a3f3b;
+    }
+
+    .aroma-cat {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .aroma-zh {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .aroma-en {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .aroma-used-in {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .used-tag {
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(79, 109, 92, 0.12);
+      color: #355040;
+      font-weight: 600;
+    }
+
+    .fault-box {
+      margin-top: 14px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(138, 63, 59, 0.4);
+      background: rgba(252, 244, 243, 0.72);
+      padding: 14px 16px;
+    }
+
+    .fault-box summary {
+      font-size: 15px;
+      font-weight: 700;
+      color: #7c322e;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fault-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .fault-note {
+      font-size: 13.5px;
+      color: #6b3d3a;
+      margin: 8px 0 12px;
+    }
+
+    /* Footer & Safety Info */
+    .safety-box {
+      border-left: 4px solid #a04740;
+      background: rgba(255, 249, 248, 0.92);
+    }
+
+    .safety-list {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      line-height: 1.75;
+    }
+
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .store-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(243, 239, 232, 0.65);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .store-card strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--accent-dark);
+      margin-bottom: 3px;
+    }
+
+    .sources-note {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .sources-note a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(42, 33, 27, 0.94);
+      color: #fffdf9;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 999;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 480px) {
+      .app { padding: 20px 12px 48px; }
+      .header h1 { font-size: 21px; letter-spacing: 0.02em; }
+      .scene { height: 688px; max-width: 100%; }
+      .card-face { padding: 12px; }
+      .card-inner { padding: 15px 14px 14px; }
+      .btn { font-size: 14px; padding: 9px 14px; }
+      .tab-btn { font-size: 14px; padding: 9px 15px; }
+      .aroma-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .aroma-card { padding: 10px; }
+      .aroma-zh { font-size: 16px; }
+      .meters { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="eyebrow">翔頂咖啡 × 台灣四季 × 追香慢食</div>
+      <h1 class="serif">翔頂・二十四節氣追香慢食卡</h1>
+      <p>順著今天的天氣抽一張牌，對照吧檯真實的 80 號聞香瓶，喝一口乾淨手沖，再把一片 85% 低糖黑巧含在嘴裡慢慢化開。</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="功能切換">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="cards" id="tabBtnCards">✦ 節氣追香抽卡</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="aroma" id="tabBtnAroma">👃 80號聞香瓶速查</button>
+    </nav>
+
+    <!-- Tab 1: 24 Solar Terms Card Draw -->
+    <section class="tab-panel active" id="panelCards" role="tabpanel" aria-labelledby="tabBtnCards">
+      <div class="controls">
+        <button class="btn btn-primary" id="btnQuickDraw" type="button">✦ 一鍵抽卡</button>
+        <button class="btn btn-ritual" id="btnBloomRitual" type="button">☕ 悶蒸・呼吸起卡</button>
+        <button class="btn btn-today" id="btnTodayTerm" type="button">🌿 今日當令節氣</button>
+        <button class="btn btn-ghost" id="btnShuffle" type="button">↻ 重新洗牌</button>
+      </div>
+
+      <div class="status-box">
+        <div class="status-text" id="statusText">點一下牌卡翻面，看看今天推薦哪支豆子與聞香瓶編號</div>
+        <div class="ritual-stage" id="ritualStage" aria-live="polite">
+          <div class="beans-row">
+            <div class="ritual-bean" id="bean0">醒</div>
+            <div class="ritual-bean" id="bean1">悶</div>
+            <div class="ritual-bean" id="bean2">萃</div>
+          </div>
+          <div class="breath-track">
+            <div class="breath-fill" id="breathFill"></div>
+          </div>
+          <div class="ritual-caption" id="ritualCaption">吸氣，等咖啡粉慢慢鼓起來…</div>
+        </div>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div class="scene">
+        <div class="card" id="card" role="button" tabindex="0" aria-label="點擊翻轉牌卡檢視背面">
+          <!-- Front Face -->
+          <div class="card-face card-front" id="cardFront">
+            <div class="card-inner">
+              <!-- Delicate SVG Botanical / Cloud Ornaments -->
+              <svg class="ornament ornament-tr" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M18 32c14-14 34-14 48-2s14 32 0 46" />
+                <path d="M38 22c10-6 26-4 36 8 8 10 8 24 2 36" stroke-dasharray="3 4"/>
+                <circle cx="72" cy="24" r="3" fill="currentColor" opacity="0.5"/>
+              </svg>
+              <svg class="ornament ornament-tl" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+                <path d="M10 38c10-12 28-12 38 0 6 8 16 8 22 0" />
+                <path d="M6 52c14-8 30-8 44 0" />
+              </svg>
+              <svg class="ornament ornament-bl" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <!-- Coffee branch + cocoa leaf line art -->
+                <path d="M10 112c18-24 44-48 76-70" />
+                <ellipse cx="38" cy="70" rx="14" ry="8" transform="rotate(-38 38 70)" />
+                <ellipse cx="62" cy="52" rx="13" ry="7" transform="rotate(14 62 52)" />
+                <circle cx="48" cy="84" r="5" />
+                <circle cx="62" cy="74" r="4.5" />
+                <path d="M45 81l6 6" />
+              </svg>
+
+              <div class="front-top">
+                <span class="badge-num" id="cardIndex">22 / 24</span>
+                <span class="badge-season" id="cardSeasonTag">冬・第四個節氣</span>
+              </div>
+
+              <div class="front-center">
+                <div class="solar-icon-wrap" id="cardIcon" aria-hidden="true">❄️</div>
+                <h2 class="term-name serif" id="cardName">冬至</h2>
+                <div class="term-date" id="cardDate">公曆約 12/21–12/22</div>
+                <div class="front-divider"></div>
+                <p class="front-phrase serif" id="cardPhrase">把節奏放慢半拍<br />讓熱氣先陪你坐一下</p>
+                <div class="front-aroma-row" id="cardFrontAromas"></div>
+              </div>
+
+              <div class="front-bottom">
+                <strong id="cardFrontBean">配｜#7 迦佑曼特寧 20 目</strong>
+                <span id="cardFrontSub">1爆+2／中焙中段・仙草、巧克力</span>
+                <div class="flip-hint">點一下翻面看聞香瓶編號與慢食吃法</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Back Face -->
+          <div class="card-face card-back" id="cardBack">
+            <div class="card-inner">
+              <div class="back-header">
+                <div>
+                  <h2 class="back-title serif" id="backTitle">22・冬至</h2>
+                  <p class="back-subtitle" id="backSubtitle">公曆約 12/21–12/22｜冬・深焙暖可可系</p>
+                </div>
+                <div class="back-icon" id="backIcon" aria-hidden="true">❄️</div>
+              </div>
+
+              <div class="vertical-box">
+                <div class="vertical-left">
+                  <div class="vertical-tag serif" id="backVerticalTag">冬至・慢食</div>
+                  <p class="vertical-quote serif" id="backQuote"></p>
+                </div>
+              </div>
+
+              <div class="back-section">
+                <h3 class="back-section-title">
+                  <span>☕ 當令推薦熟豆</span>
+                  <span id="backBeanPrice" style="font-weight:700;">$350 / 半磅</span>
+                </h3>
+                <p class="back-section-body" id="backBeanName"></p>
+                <div class="bean-meta" id="backBeanMeta"></div>
+                <div class="geisha-note" id="backGeishaNote" hidden></div>
+              </div>
+
+              <div class="back-section">
+                <h3 class="back-section-title">
+                  <span>👃 吧檯實瓶・80 號聞香瓶對照</span>
+                  <span style="font-size:12px;font-weight:500;color:var(--muted);">點編號跳去查瓶</span>
+                </h3>
+                <div class="bottle-list" id="backBottleList"></div>
+              </div>
+
+              <div class="back-section">
+                <h3 class="back-section-title">
+                  <span>🍫 黑巧 5 分鐘含化 × 風味感受</span>
+                </h3>
+                <div class="specs-strip">
+                  <span class="spec-pill">85% 機能黑巧</span>
+                  <span class="spec-pill">18g / 片</span>
+                  <span class="spec-pill">糖 2.8g</span>
+                  <span class="spec-pill">98.2 大卡</span>
+                  <span class="spec-pill">純可可脂</span>
+                </div>
+                <p class="back-section-body" id="backPairingTip"></p>
+                <div class="meters" id="backMeters"></div>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">
+                  ※ 風味比例為一般品飲參考，不是 % 越高越好，順口平衡最重要。
+                </div>
+              </div>
+
+              <div class="back-section">
+                <h3 class="back-section-title">
+                  <span>📝 今天有聞到嗎？（手機自動記住）</span>
+                </h3>
+                <div class="check-row" id="backCheckRow"></div>
+              </div>
+
+              <div class="back-section">
+                <h3 class="back-section-title"><span>🌿 今日日常慢食小習慣</span></h3>
+                <p class="back-section-body" id="backHabit"></p>
+              </div>
+
+              <div class="back-foot" id="backFoot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-primary" id="btnFlip" type="button">↻ 翻看背面</button>
+        <button class="btn btn-ghost" id="btnCopyShare" type="button">↗ 複製今日小卡文字</button>
+      </div>
+
+      <!-- Draw History -->
+      <section class="panel" aria-label="抽卡紀錄">
+        <div class="panel-header">
+          <h2 class="panel-title">抽卡紀錄</h2>
+          <button class="toggle-btn" id="btnClearHistory" type="button" hidden>清除紀錄</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="history-empty">尚未抽卡，點上面「一鍵抽卡」或「今日當令節氣」開始。</p>
+        </div>
+      </section>
+
+      <!-- All 24 Solar Terms Overview -->
+      <section class="panel" aria-label="二十四節氣總覽">
+        <div class="panel-header">
+          <h2 class="panel-title">二十四節氣總覽（可直接點選）</h2>
+          <button class="toggle-btn" id="btnToggleAllTerms" type="button" aria-expanded="false">展開全部 24 張 ▾</button>
+        </div>
+        <div class="terms-grid" id="termsGrid" hidden></div>
+      </section>
+    </section>
+
+    <!-- Tab 2: 80 Aroma Bottles Lookup -->
+    <section class="tab-panel" id="panelAroma" role="tabpanel" aria-labelledby="tabBtnAroma">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">酒鼻子聞香瓶 80 號中英速查</h2>
+          <span style="font-size:13px;color:var(--muted);">1–70 正向風味｜71–80 瑕疵辨識教學</span>
+        </div>
+        <div class="aroma-controls">
+          <input type="search" id="aromaSearch" class="search-input" placeholder="輸入瓶號或關鍵字（例如：16、草莓、jasmine、巧克力、榛子…）" aria-label="搜尋聞香瓶" />
+          <div class="cat-chips" id="aromaCatChips"></div>
+        </div>
+        <div class="aroma-grid" id="aromaGrid"></div>
+
+        <details class="fault-box" id="faultDetails">
+          <summary>
+            <span>⚠️ 烘豆師避雷小學堂｜71–80 號缺陷風味辨識（點開展開）</span>
+            <span style="font-size:13px;">▼</span>
+          </summary>
+          <p class="fault-note">
+            這 10 瓶屬於酒類／發酵常見缺陷氣味，僅供品鑑學習、瑕疵辨識與烘豆／保存品質說明，<strong>絕不作為正面產品賣點</strong>。
+          </p>
+          <div class="aroma-grid" id="faultGrid"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Safety Reminder & Store Info -->
+    <section class="panel safety-box" aria-label="安心提醒與禁忌">
+      <h2 class="panel-title" style="color:#8a352f;">🛑 安心小提醒｜純可可脂白霜 ＆ 4 大食用禁忌</h2>
+      <p style="font-size:14.5px;margin:6px 0 6px;">
+        芯酚芳 85% 機能黑巧為一般日常食品（非藥品，不具任何醫療效能）。外盒建議存放於攝氏 25°C 以下陰涼處（亦可冷藏或冷凍）；使用純可可脂，遇溫差表面可能出現白霜，屬正常現象可安心食用。
+      </p>
+      <ul class="safety-list">
+        <li><strong>15 歲以下小孩</strong>（外盒警語標示不宜食用）。</li>
+        <li><strong>懷孕或哺乳期間婦女</strong>（外盒警語標示不宜食用）。</li>
+        <li><strong>服用抗凝血藥品（Warfarin）之病患</strong>（含維生素 K2，外盒警語明載不宜食用）。</li>
+        <li><strong>對堅果、芒果、乳製品有過敏體質者</strong>（工廠產線其他產品含之；慢性病用藥不確定者建議先詢問醫師或藥師）。</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-label="門市與賣場資訊">
+      <h2 class="panel-title">雙門市散步地圖</h2>
+      <div class="stores-grid">
+        <div class="store-card">
+          <strong>☕ 翔頂咖啡（新竹竹北・新瓦屋 12 號）</strong>
+          新竹縣竹北市文興路一段 123 號（新瓦屋客家文化保存區 12 號）<br />
+          營業時間：週二至週日 09:30–18:00<br />
+          單品手沖、鮮奶拿鐵（門市無販售甜點；現場備有聞香瓶可聊）
+        </div>
+        <div class="store-card">
+          <strong>🌿 Share Day Coffee（文仁店）</strong>
+          新竹縣竹北市文仁街 32 號<br />
+          營業時間：週三至週日 10:00–18:00<br />
+          手沖咖啡、拿鐵、每日手作甜點、加入特約享折扣、一次買 3 包可享社區外送豆
+        </div>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);margin:10px 0 0;">
+        線上選豆與黑巧組合：7-11 賣貨便滿 $1,000 免運（<a href="https://myship.7-11.com.tw/general/detail/GM2511148315976" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">前往賣貨便賣場</a>）。黑巧組合限定搭配曼巴美式（冰/熱），恕不換購。
+      </p>
+    </section>
+
+    <section class="panel" aria-label="資料來源出處">
+      <h2 class="panel-title">資料來源與說明</h2>
+      <p class="sources-note">
+        ・現役熟豆清單：<code>咖啡熟豆清單_2026-12-24.csv</code>（10 支真實品項、焙度、價格與風味）。<br />
+        ・聞香瓶編號：阿志手邊實體《酒鼻子聞香瓶 80 號中英對照》（2026-12-30 歸檔；1–70 正向／71–80 缺陷）。<br />
+        ・機能黑巧規格與禁忌：<code>芯酚芳簡報資料源-261209-v1.json</code>（依外盒實拍 IMG_9584 核對）。<br />
+        ・風味品鑑語彙參考：「吃這個好不好」／史達魯 Facebook Reel《80%以上黑巧克力排行》（<a href="https://www.facebook.com/reel/29567338789584177" target="_blank" rel="noopener noreferrer">原影片連結</a>，2026-12-31 檢視），僅借鑑「濃度平衡感、堅果花果烘焙調與單寧收斂感」之品鑑語言，不採任何未經核實之健康效果說法。<br />
+        ・二十四節氣日期：為一般公曆約略區間，精確交節時刻仍以中央氣象署官方公告為準。<br />
+        ・卡片互動靈感致敬：朋友製作之 <a href="https://coopfuneo2022-cloud.github.io/yijing-aroma-cards/" target="_blank" rel="noopener noreferrer">yijing-aroma-cards</a>。<br />
+        ・版本：<strong>261231-v1</strong>｜翔頂咖啡製作
+      </p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // 1. Verified Beans SSOT (咖啡熟豆清單_2026-12-24.csv)
+      const BEANS = {
+        1: { id: 1, short: "耶加雪菲・切切擂村", name: "衣索比亞 / 耶加雪菲 / 切切擂村 / 水洗", origin: "衣索比亞", roast: "1爆+0 / 中焙前段", price: 350, notes: "杏桃、花香" },
+        2: { id: 2, short: "古吉・烏拉嘎日曬", name: "衣索比亞 / 古吉 / 烏拉嘎鎮 / 日曬", origin: "衣索比亞", roast: "1爆+0 / 中焙前段", price: 350, notes: "莓果、柑橘" },
+        3: { id: 3, short: "無名小卒（水洗+日曬）", name: "無名小卒（衣索比亞水洗+日曬）", origin: "衣索比亞", roast: "1爆+0 / 中焙前段", price: 350, notes: "水果茶" },
+        4: { id: 4, short: "哥斯大黎加・寶藏黑蜜", name: "哥斯大黎加 / 里瓦斯人 / 寶藏莊園 / 黑蜜", origin: "哥斯大黎加", roast: "1爆+0 / 中焙前段", price: 350, notes: "堅果、水果軟糖" },
+        5: { id: 5, short: "尼加拉瓜・愉悅莊園", name: "尼加拉瓜 / 馬塔加爾帕 / 愉悅莊園 / 水洗", origin: "尼加拉瓜", roast: "1爆+0 / 中焙前段", price: 350, notes: "烤榛果、帶核水果" },
+        6: { id: 6, short: "巴拿馬・凱薩路易斯", name: "巴拿馬 / 波奎特 / 凱薩路易斯 / 水洗", origin: "巴拿馬", roast: "1爆+0 / 中焙前段", price: 350, notes: "紅糖、烤榛果" },
+        7: { id: 7, short: "迦佑曼特寧 20 目", name: "印尼 / 蘇門達臘 / 迦佑 / 曼特寧20目", origin: "印尼", roast: "1爆+2 / 中焙中段", price: 350, notes: "仙草、巧克力" },
+        8: { id: 8, short: "肯亞・墨蘭戰神 AA", name: "肯亞 / 祈安布 / 墨蘭戰神 / AA / 水洗", origin: "肯亞", roast: "1爆+0 / 中焙前段", price: 350, notes: "黑莓、仙楂" },
+        9: { id: 9, short: "瓜地馬拉・波爾沙", name: "瓜地馬拉 / 薇薇特南果 / 波爾沙莊園 / 水洗", origin: "瓜地馬拉", roast: "1爆+0 / 中焙前段", price: 350, notes: "可可、太妃糖" },
+        10: { id: 10, short: "塔拉珠・白蜜藝伎", name: "哥斯大黎加 / 塔拉珠 / 大峽谷莊園 / 白蜜 / 藝伎", origin: "哥斯大黎加", roast: "1爆+0 / 中焙前段", price: 700, notes: "橘皮、柳橙、花香", geishaOnly: true }
+      };
+
+      // 2. Verified 80 Wine Aroma Bottles SSOT (wine_aroma_80_reference.json)
+      const AROMA_80 = [
+        { id: 1, cat: "白葡萄酒果香", sub: "柑橘類", zh: "西柚", en: "grapefruit", fault: false },
+        { id: 2, cat: "白葡萄酒果香", sub: "柑橘類", zh: "檸檬", en: "lemon", fault: false },
+        { id: 3, cat: "白葡萄酒果香", sub: "柑橘類", zh: "青檸檬", en: "lime", fault: false },
+        { id: 4, cat: "白葡萄酒果香", sub: "柑橘類", zh: "桔子", en: "mandarin", fault: false },
+        { id: 5, cat: "白葡萄酒果香", sub: "樹果", zh: "梨", en: "pear", fault: false },
+        { id: 6, cat: "白葡萄酒果香", sub: "樹果", zh: "蘋果", en: "apple", fault: false },
+        { id: 7, cat: "白葡萄酒果香", sub: "樹果", zh: "青蘋果", en: "green apple", fault: false },
+        { id: 8, cat: "白葡萄酒果香", sub: "樹果", zh: "桃子", en: "peach", fault: false },
+        { id: 9, cat: "白葡萄酒果香", sub: "熱帶水果", zh: "甜瓜", en: "melon", fault: false },
+        { id: 10, cat: "白葡萄酒果香", sub: "熱帶水果", zh: "番石榴", en: "guava", fault: false },
+        { id: 11, cat: "白葡萄酒果香", sub: "熱帶水果", zh: "鳳梨", en: "pineapple", fault: false },
+        { id: 12, cat: "白葡萄酒果香", sub: "熱帶水果", zh: "熱情果", en: "passion fruit", fault: false },
+        { id: 13, cat: "白葡萄酒果香", sub: "熱帶水果", zh: "荔枝", en: "lychee", fault: false },
+        { id: 14, cat: "紅葡萄酒果香", sub: "紅漿果", zh: "紅醋栗", en: "redcurrant", fault: false },
+        { id: 15, cat: "紅葡萄酒果香", sub: "紅漿果", zh: "黑醋栗", en: "blackcurrant", fault: false },
+        { id: 16, cat: "紅葡萄酒果香", sub: "紅漿果", zh: "草莓", en: "strawberry", fault: false },
+        { id: 17, cat: "紅葡萄酒果香", sub: "紅漿果", zh: "黑莓", en: "blackberry", fault: false },
+        { id: 18, cat: "紅葡萄酒果香", sub: "樹果", zh: "櫻桃", en: "cherry", fault: false },
+        { id: 19, cat: "紅葡萄酒果香", sub: "樹果", zh: "李子", en: "plum", fault: false },
+        { id: 20, cat: "花香", sub: "", zh: "金銀花", en: "honeysuckle", fault: false },
+        { id: 21, cat: "花香", sub: "", zh: "山楂", en: "hawthorn", fault: false },
+        { id: 22, cat: "花香", sub: "", zh: "橘花", en: "orange blossom", fault: false },
+        { id: 23, cat: "花香", sub: "", zh: "椴花", en: "linden", fault: false },
+        { id: 24, cat: "花香", sub: "", zh: "茉莉", en: "jasmine", fault: false },
+        { id: 25, cat: "花香", sub: "", zh: "洋槐花", en: "acacia", fault: false },
+        { id: 26, cat: "花香", sub: "", zh: "紫羅蘭", en: "violet", fault: false },
+        { id: 27, cat: "花香", sub: "", zh: "薰衣草", en: "lavender", fault: false },
+        { id: 28, cat: "花香", sub: "", zh: "玫瑰", en: "rose", fault: false },
+        { id: 29, cat: "植物香", sub: "蔬菜", zh: "青椒", en: "green pepper", fault: false },
+        { id: 30, cat: "植物香", sub: "蔬菜", zh: "番茄", en: "tomato", fault: false },
+        { id: 31, cat: "植物香", sub: "新鮮草本", zh: "新割青草", en: "cut grass", fault: false },
+        { id: 32, cat: "植物香", sub: "新鮮草本", zh: "蒔蘿", en: "dill", fault: false },
+        { id: 33, cat: "植物香", sub: "新鮮草本", zh: "百里香", en: "thyme", fault: false },
+        { id: 34, cat: "植物香", sub: "新鮮草本", zh: "薄荷", en: "mint", fault: false },
+        { id: 35, cat: "植物香", sub: "乾草本", zh: "煙草", en: "tobacco", fault: false },
+        { id: 36, cat: "植物香", sub: "乾草本", zh: "乾草", en: "hay", fault: false },
+        { id: 37, cat: "植物香", sub: "葉子", zh: "黑醋栗葉", en: "blackcurrant leaf", fault: false },
+        { id: 38, cat: "植物香", sub: "葉子", zh: "桉葉", en: "eucalyptus", fault: false },
+        { id: 39, cat: "礦物質", sub: "年輕白葡萄酒", zh: "火石", en: "flint", fault: false },
+        { id: 40, cat: "礦物質", sub: "陳年白葡萄酒", zh: "煤油", en: "kerosene", fault: false },
+        { id: 41, cat: "礦物質", sub: "陳年紅酒", zh: "瀝青", en: "tar", fault: false },
+        { id: 42, cat: "酵母", sub: "", zh: "麵包", en: "bread", fault: false },
+        { id: 43, cat: "乳酸發酵", sub: "", zh: "牛油", en: "butter", fault: false },
+        { id: 44, cat: "乳酸發酵", sub: "", zh: "酸奶", en: "yoghurt", fault: false },
+        { id: 45, cat: "橡木桶陳年", sub: "烘烤調性", zh: "吐司", en: "toast", fault: false },
+        { id: 46, cat: "橡木桶陳年", sub: "烘烤調性", zh: "咖啡", en: "coffee", fault: false },
+        { id: 47, cat: "橡木桶陳年", sub: "烘烤調性", zh: "煙燻", en: "smoked", fault: false },
+        { id: 48, cat: "橡木桶陳年", sub: "香料", zh: "香草", en: "vanilla", fault: false },
+        { id: 49, cat: "橡木桶陳年", sub: "香料", zh: "胡椒", en: "pepper", fault: false },
+        { id: 50, cat: "橡木桶陳年", sub: "香料", zh: "桂皮", en: "cinnamon", fault: false },
+        { id: 51, cat: "橡木桶陳年", sub: "香料", zh: "甘草", en: "licorice", fault: false },
+        { id: 52, cat: "橡木桶陳年", sub: "香料", zh: "肉豆蔻", en: "nutmeg", fault: false },
+        { id: 53, cat: "橡木桶陳年", sub: "香料", zh: "丁香", en: "clove", fault: false },
+        { id: 54, cat: "橡木桶陳年", sub: "堅果", zh: "椰子", en: "coconut", fault: false },
+        { id: 55, cat: "橡木桶陳年", sub: "堅果", zh: "榛子", en: "hazelnut", fault: false },
+        { id: 56, cat: "橡木桶陳年", sub: "堅果", zh: "杏仁", en: "almond", fault: false },
+        { id: 57, cat: "橡木桶陳年", sub: "木香", zh: "橡木", en: "oak", fault: false },
+        { id: 58, cat: "橡木桶陳年", sub: "木香", zh: "檀木", en: "sandalwood", fault: false },
+        { id: 59, cat: "橡木桶陳年", sub: "木香", zh: "雪松", en: "cedar", fault: false },
+        { id: 60, cat: "橡木桶陳年", sub: "木香", zh: "松樹", en: "pine", fault: false },
+        { id: 61, cat: "晚摘與陳年", sub: "晚摘/貴腐", zh: "橙皮", en: "orange peel", fault: false },
+        { id: 62, cat: "晚摘與陳年", sub: "晚摘/貴腐", zh: "乾杏", en: "dry apricot", note: "原圖寫「幹杏」", fault: false },
+        { id: 63, cat: "晚摘與陳年", sub: "加強型酒", zh: "梅子", en: "prune", fault: false },
+        { id: 64, cat: "晚摘與陳年", sub: "陳年白酒", zh: "蜂蜜", en: "honey", fault: false },
+        { id: 65, cat: "晚摘與陳年", sub: "可可", zh: "巧克力", en: "chocolate", fault: false },
+        { id: 66, cat: "晚摘與陳年", sub: "動物", zh: "麝香", en: "musk", fault: false },
+        { id: 67, cat: "晚摘與陳年", sub: "動物", zh: "皮革", en: "leather", fault: false },
+        { id: 68, cat: "晚摘與陳年", sub: "菌類", zh: "蘑菇", en: "mushroom", fault: false },
+        { id: 69, cat: "晚摘與陳年", sub: "菌類", zh: "松露", en: "truffle", fault: false },
+        { id: 70, cat: "晚摘與陳年", sub: "菌類", zh: "樹苔", en: "tree moss", fault: false },
+        { id: 71, cat: "缺陷風味", sub: "木塞污染", zh: "木塞味", en: "corked", fault: true },
+        { id: 72, cat: "缺陷風味", sub: "氧化", zh: "雪利酒", en: "sherry", fault: true },
+        { id: 73, cat: "缺陷風味", sub: "馬德拉化", zh: "馬德拉葡萄酒味", en: "madeira", fault: true },
+        { id: 74, cat: "缺陷風味", sub: "揮發性酸", zh: "醋", en: "vinegar", fault: true },
+        { id: 75, cat: "缺陷風味", sub: "揮發性酸", zh: "洗甲水", en: "nail polish remover", fault: true },
+        { id: 76, cat: "缺陷風味", sub: "硫化物", zh: "橡膠", en: "rubber", fault: true },
+        { id: 77, cat: "缺陷風味", sub: "硫化物", zh: "臭雞蛋", en: "rotten egg", fault: true },
+        { id: 78, cat: "缺陷風味", sub: "硫化物", zh: "洋蔥", en: "onion", fault: true },
+        { id: 79, cat: "缺陷風味", sub: "硫化物", zh: "玉米", en: "sweet corn", fault: true },
+        { id: 80, cat: "缺陷風味", sub: "佈雷特酵母", zh: "舊繃帶", en: "old band aid", fault: true }
+      ];
+
+      const AROMA_MAP = Object.fromEntries(AROMA_80.map(item => [item.id, item]));
+
+      // Seasonal color palettes (inspired by yijing 5-element soft dual gradients)
+      const SEASON_THEMES = {
+        spring: { label: "春", paletteName: "嫩芽青綠系", top: "#eef5ec", bottom: "#d6e6d5", accent: "#4f775c", tagBg: "rgba(79, 119, 92, 0.13)", tagInk: "#355540" },
+        summer: { label: "夏", paletteName: "暖陽果橘系", top: "#fbf0e4", bottom: "#f1d6bf", accent: "#b86d42", tagBg: "rgba(184, 109, 66, 0.13)", tagInk: "#7f4624" },
+        autumn: { label: "秋", paletteName: "金穗楓紅系", top: "#f7ede1", bottom: "#e7cdb8", accent: "#9e5e4b", tagBg: "rgba(158, 94, 75, 0.13)", tagInk: "#6b382b" },
+        winter: { label: "冬", paletteName: "深焙可可系", top: "#ece8e4", bottom: "#d5cabf", accent: "#664836", tagBg: "rgba(102, 72, 54, 0.13)", tagInk: "#483022" }
+      };
+
+      // 3. 24 Solar Terms Cards (strictly aligned to 10 verified beans & real 1–70 bottle IDs)
+      // Sensory bars: [nut, floralFruit, roast, tannin] (1-5 qualitative tasting hint)
+      const TERMS = [
+        {
+          id: 1, name: "立春", season: "spring", order: "第一個節氣", approx: "約 2/03–2/05", start: [2, 3], icon: "🌱",
+          phrase: ["把冬天留在杯底", "先聞一口新開的香"],
+          quote: "天氣還在轉暖，不急著一口氣衝刺。早起磨一鍋豆子，聞見第一陣花果香，日子就悄悄換季了。",
+          beanId: 1, bottles: [62, 24], plainNotes: ["新鮮杏桃（瓶號為乾杏，略有差異）"],
+          tip: "先喝一口溫熱手沖讓舌面回暖，再含半片 85% 黑巧 3–5 分鐘，讓 #16 草莓凍乾與無花果微酸接住花香。",
+          meters: [2, 5, 2, 2],
+          habit: "出門前先喝一杯溫開水，順便把今天要帶出門的一片黑巧放進包包。"
+        },
+        {
+          id: 2, name: "雨水", season: "spring", order: "第二個節氣", approx: "約 2/18–2/20", start: [2, 18], icon: "🌧️",
+          phrase: ["外面微涼飄細雨", "桌上留杯果茶暖"],
+          quote: "雨下得不急不徐，人也別把自己逼太緊。泡杯酸甜平衡的水果茶感，午後少滑一點手機。",
+          beanId: 3, bottles: [8, 16, 2], plainNotes: [],
+          tip: "黑巧含著慢慢化開，尾韻微澀收斂感配酸甜水果茶調，收口特別乾淨。",
+          meters: [2, 5, 2, 3],
+          habit: "雨天容易發懶，站起來伸個懶腰、看窗外兩分鐘就好。"
+        },
+        {
+          id: 3, name: "驚蟄", season: "spring", order: "第三個節氣", approx: "約 3/05–3/07", start: [3, 5], icon: "🌤️",
+          phrase: ["睡了一冬的心思", "被一口莓果叫醒"],
+          quote: "新竹春天的風開始帶點力道。挑一杯明亮不尖銳的莓果柑橘，替腦袋清出一塊乾淨的桌子。",
+          beanId: 2, bottles: [16, 17, 4], plainNotes: [],
+          tip: "85% 黑巧裡本來就有草莓凍乾，和日曬古吉的莓果香剛好彼此呼應。",
+          meters: [2, 5, 2, 3],
+          habit: "下午三點如果嘴饞想買手搖飲，先喝口黑咖啡配 1 片低糖 2.8g 黑巧代替。"
+        },
+        {
+          id: 4, name: "春分", season: "spring", order: "第四個節氣", approx: "約 3/20–3/22", start: [3, 20], icon: "⚖️",
+          phrase: ["晝夜各一半", "苦甜也剛剛好"],
+          quote: "好東西從來不是某一邊拉到滿，而是平衡。就像黑巧不是 % 數越高就越好，留一點空間反而耐吃。",
+          beanId: 4, bottles: [55, 18], plainNotes: ["水果軟糖（實品甜感）"],
+          tip: "黑蜜的堅果軟糖圓潤感，剛好柔化 85% 可可尾段的單寧微澀。",
+          meters: [4, 3, 3, 2],
+          habit: "今晚試著比平常早 20 分鐘關燈放下手機，讓晝夜真的平衡一下。"
+        },
+        {
+          id: 5, name: "清明", season: "spring", order: "第五個節氣", approx: "約 4/04–4/06", start: [4, 4], icon: "🍃",
+          phrase: ["把雜念清乾淨", "留住一口明亮香"],
+          quote: "這幾天適合整理家裡，也適合整理味蕾。不加糖不加奶，喝一杯本色乾淨的手沖。",
+          beanId: 10, bottles: [61, 22, 4], plainNotes: [],
+          tip: "這支白蜜藝伎保留作純手沖品飲，今天先把注意力給橘皮與橘花香；想配黑巧可改搭門市曼巴美式組合。",
+          meters: [1, 5, 2, 1],
+          habit: "順手清掉辦公桌或書桌上的 3 樣雜物，給明天一個清爽起點。"
+        },
+        {
+          id: 6, name: "穀雨", season: "spring", order: "第六個節氣", approx: "約 4/19–4/21", start: [4, 19], icon: "🌾",
+          phrase: ["春天收在尾韻裡", "酸甜剛剛好不膩"],
+          quote: "穀雨一過，夏天就要叩門了。趁著還不悶熱，享受黑莓與柑橘一起在嘴裡收乾的層次。",
+          beanId: 8, bottles: [17, 15], plainNotes: ["仙楂（實品酸香・無對應瓶號）"],
+          tip: "黑莓酸質碰上 85% 純可可脂慢慢化開，記得別急著咬碎，讓果乾香氣跑出來。",
+          meters: [2, 5, 3, 3],
+          habit: "飯後花 10 分鐘慢走散步，不看螢幕、單純呼吸空氣。"
+        },
+        {
+          id: 7, name: "立夏", season: "summer", order: "第一個節氣", approx: "約 5/05–5/07", start: [5, 5], icon: "☀️",
+          phrase: ["天色亮得早了", "咖啡也可以清爽一點"],
+          quote: "氣溫一往上跳，人就容易煩躁。把咖啡放涼兩分鐘再喝，水果茶的甜感會自己浮出來。",
+          beanId: 3, bottles: [8, 16, 2], plainNotes: [],
+          tip: "午後配一片冰冷藏過的 85% 黑巧含化（純可可脂低於 25°C 保存更佳），清爽又沒有甜膩感。",
+          meters: [2, 5, 2, 2],
+          habit: "天氣變熱，提醒自己每隔 2 小時補幾口白開水。"
+        },
+        {
+          id: 8, name: "小滿", season: "summer", order: "第二個節氣", approx: "約 5/20–5/22", start: [5, 20], icon: "🍊",
+          phrase: ["七分滿最舒服", "人生跟甜味都是"],
+          quote: "東西不用塞到十成滿，咖啡跟巧克力留一點回甘空間，才會讓人想再來第二口。",
+          beanId: 2, bottles: [16, 17, 4], plainNotes: [],
+          tip: "先剝半片含化感受微苦轉果酸，再配一口微溫手沖，層次比整片硬吞更立體。",
+          meters: [2, 5, 2, 3],
+          habit: "午餐吃七八分飽就好，留一點精神給下午的自己。"
+        },
+        {
+          id: 9, name: "芒種", season: "summer", order: "第三個節氣", approx: "約 6/05–6/07", start: [6, 5], icon: "🌿",
+          phrase: ["越忙越要穩住", "先吸口氣再倒水"],
+          quote: "六月總是一堆事擠在一起。給自己 3 分鐘專心把一杯咖啡泡完，事情不會因此少，但心會穩。",
+          beanId: 5, bottles: [55, 8], plainNotes: ["烤榛果香氣較明顯"],
+          tip: "烤榛果與帶核水果接上 85% 可可，很像把午後小憩收進一個安靜的口袋。",
+          meters: [4, 3, 3, 3],
+          habit: "做決定或回訊息前，先慢慢深呼吸 3 下。"
+        },
+        {
+          id: 10, name: "夏至", season: "summer", order: "第四個節氣", approx: "約 6/21–6/22", start: [6, 21], icon: "🌞",
+          phrase: ["白天最長的一天", "記得替自己留空白"],
+          quote: "日照拉到最長，但人的力氣有限。不需要把行程填滿，好好吃一片含糖僅 2.8g 的小點心就夠。",
+          beanId: 10, bottles: [61, 22, 4], plainNotes: [],
+          tip: "白蜜藝伎建議單純純飲，細細聞冷掉之後浮上來的柳橙花香（不搭巧克力組）。",
+          meters: [1, 5, 2, 1],
+          habit: "傍晚天還亮著，去附近巷子走一圈吹吹風。"
+        },
+        {
+          id: 11, name: "小暑", season: "summer", order: "第五個節氣", approx: "約 7/06–7/08", start: [7, 6], icon: "🍉",
+          phrase: ["外頭熱到發燙", "嘴裡要找乾淨尾韻"],
+          quote: "悶熱的時候最怕甜膩卡在喉嚨。選一支帶黑莓微酸的豆子，喝完嘴裡乾乾淨淨。",
+          beanId: 8, bottles: [17, 15], plainNotes: ["仙楂（實品微酸・無對應瓶號）"],
+          tip: "黑巧記得別放在太陽直曬或車上；25°C 以下陰涼保存，遇溫差若有白霜屬純可可脂正常現象。",
+          meters: [2, 5, 3, 3],
+          habit: "進冷氣房別急著猛灌冰飲，先喝兩口常溫水比較舒服。"
+        },
+        {
+          id: 12, name: "大暑", season: "summer", order: "第六個節氣", approx: "約 7/22–7/24", start: [7, 22], icon: "🍧",
+          phrase: ["暑氣走到頂點", "心靜下來就涼一半"],
+          quote: "越熱越適合吃點單純微苦的東西收心。冰過的手沖配半片冷黑巧，不用重糖也很滿足。",
+          beanId: 1, bottles: [62, 24], plainNotes: ["新鮮杏桃（瓶號為乾杏，略有差異）"],
+          tip: "冷藏取出的 85% 黑巧放舌尖等它慢慢軟化，花香和草莓凍乾會一層層散開。",
+          meters: [2, 5, 2, 2],
+          habit: "中午閉眼休息 15 分鐘，不用睡著，單純讓眼睛放假。"
+        },
+        {
+          id: 13, name: "立秋", season: "autumn", order: "第一個節氣", approx: "約 8/07–8/09", start: [8, 7], icon: "🍂",
+          phrase: ["早晚多了點涼意", "香味開始往厚一點走"],
+          quote: "日曆悄悄翻進秋天，嘴裡也慢慢從酸亮水果轉向堅果與焦糖。順著感覺換支豆子喝。",
+          beanId: 4, bottles: [55, 18], plainNotes: ["水果軟糖（實品甜感）"],
+          tip: "黑蜜堅果調碰上純可可脂，入口特別滑順圓潤，不愛太酸的朋友很適合。",
+          meters: [4, 3, 3, 2],
+          habit: "整理一下最近常用的杯具與豆罐，確認蓋子有鎖緊防潮。"
+        },
+        {
+          id: 14, name: "處暑", season: "autumn", order: "第二個節氣", approx: "約 8/22–8/24", start: [8, 22], icon: "🌾",
+          phrase: ["暑氣慢慢退場", "烤榛果剛好上場"],
+          quote: "不那麼燥熱之後，終於能安心端起一杯溫熱咖啡。一點烤堅果香，最配剛回涼的早晨。",
+          beanId: 5, bottles: [55, 8], plainNotes: ["烤榛果香氣較明顯"],
+          tip: "含化黑巧時留意口腔兩側微微的收斂感（單寧感），再配熱黑咖啡把香氣沖開。",
+          meters: [4, 3, 3, 3],
+          habit: "晚餐後把零食收進櫃子，隔天早上配咖啡再吃一片剛剛好。"
+        },
+        {
+          id: 15, name: "白露", season: "autumn", order: "第三個節氣", approx: "約 9/07–9/09", start: [9, 7], icon: "💧",
+          phrase: ["早晚溫差拉開", "紅糖堅果最貼心"],
+          quote: "竹北的風開始乾爽，喝一口帶紅糖甜感的水洗豆，像替清晨加了一件薄外套。",
+          beanId: 6, bottles: [55, 45], plainNotes: ["紅糖（實品甜感・無對應瓶號）"],
+          tip: "吐司烘焙調接上 85% 黑巧，尾韻帶點溫柔甜感，不加糖也覺得很足夠。",
+          meters: [5, 2, 4, 2],
+          habit: "把那盒巧克力放在家裡咖啡豆旁邊，早上磨豆時順手吃一片不容易忘。"
+        },
+        {
+          id: 16, name: "秋分", season: "autumn", order: "第四個節氣", approx: "約 9/22–9/24", start: [9, 22], icon: "🍁",
+          phrase: ["不冷不熱剛好", "把好味道分給身邊人"],
+          quote: "一年裡最舒服的散步季節。帶一杯咖啡找老朋友坐 15 分鐘，不用講大道理，聊聊近況就好。",
+          beanId: 9, bottles: [65, 64], plainNotes: ["太妃糖（實品甜感・無對應瓶號）"],
+          tip: "波爾沙本身的可可調與 85% 黑巧同系疊加，苦甜感很和諧，適合雙人分食慢慢聊。",
+          meters: [4, 2, 4, 3],
+          habit: "傳一則簡單問候給好久不見的朋友：「最近好嗎？」"
+        },
+        {
+          id: 17, name: "寒露", season: "autumn", order: "第五個節氣", approx: "約 10/08–10/09", start: [10, 8], icon: "🌫️",
+          phrase: ["風裡帶著秋味", "讓尾韻多停一秒"],
+          quote: "秋天往深處走，人的節奏也會自然放慢。試著感受黑莓與微微單寧在舌面上停留的層次。",
+          beanId: 8, bottles: [17, 15], plainNotes: ["仙楂（實品微酸・無對應瓶號）"],
+          tip: "如果覺得 85% 剛入口微苦，別急著吞——給它 3 分鐘融化，無花果乾的溫和甜味會跟上來。",
+          meters: [2, 5, 3, 3],
+          habit: "晚上洗澡前放下手機 1 小時，喝杯溫開水讓思緒安靜下來。"
+        },
+        {
+          id: 18, name: "霜降", season: "autumn", order: "第六個節氣", approx: "約 10/23–10/24", start: [10, 23], icon: "🍂",
+          phrase: ["秋天準備謝幕", "厚一點的香氣最剛好"],
+          quote: "再來就要入冬了。把手邊豆子換成烘焙稍深一點的曼特寧，連房間都會跟著暖起來。",
+          beanId: 7, bottles: [65, 46], plainNotes: ["仙草（實品草本回甘・無對應瓶號）"],
+          tip: "1爆+2 中焙中段的厚實巧克力調，搭上 85% 黑巧，尾韻厚實滑順不尖酸。",
+          meters: [4, 1, 5, 4],
+          habit: "睡前把明天要穿的薄外套準備好，早晨不會手忙腳亂。"
+        },
+        {
+          id: 19, name: "立冬", season: "winter", order: "第一個節氣", approx: "約 11/07–11/08", start: [11, 7], icon: "🧣",
+          phrase: ["風真的變涼了", "雙手先抱住熱杯子"],
+          quote: "不需要急著大吃大補，有時候一口乾淨熱黑咖啡加半片低糖可可，就已經很暖。",
+          beanId: 9, bottles: [65, 64], plainNotes: ["太妃糖（實品甜感・無對應瓶號）"],
+          tip: "可可與太妃糖香接住 85% 黑巧的醇厚，午後想吃甜的，這一片很夠味又只有 2.8g 糖。",
+          meters: [4, 2, 4, 3],
+          habit: "早晚騎車或出門記得顧好脖子保暖，少吹冷風。"
+        },
+        {
+          id: 20, name: "小雪", season: "winter", order: "第二個節氣", approx: "約 11/22–11/23", start: [11, 22], icon: "☕",
+          phrase: ["天黑得越來越早", "適合靜下來聽熱水聲"],
+          quote: "五點半天就暗了，別急著一直趕路。在家聽著水壺倒進濾杯的聲音，本身就很療癒。",
+          beanId: 6, bottles: [55, 45], plainNotes: ["紅糖（實品甜感・無對應瓶號）"],
+          tip: "微溫紅糖感配上 85% 黑巧含化 5 分鐘，讓原本急促的呼吸慢下來。",
+          meters: [5, 2, 4, 2],
+          habit: "今天專心寫下 1 件讓自己覺得「還不錯」的小事。"
+        },
+        {
+          id: 21, name: "大雪", season: "winter", order: "第三個節氣", approx: "約 12/06–12/08", start: [12, 6], icon: "🌨️",
+          phrase: ["外面風越大", "屋裡的可可越香"],
+          quote: "十二月的九降風吹得呼呼響。進門先喝一口厚實咖啡，把肩膀自然放下來。",
+          beanId: 7, bottles: [65, 46], plainNotes: ["仙草（實品草本回甘・無對應瓶號）"],
+          tip: "曼特寧搭配 85% 黑巧，尾段帶一點像濃茶或紅酒般的單寧收斂感，很耐回味。",
+          meters: [4, 1, 5, 4],
+          habit: "今天留 10 分鐘早點上床伸展肩頸，不要一路滑手機到睡著。"
+        },
+        {
+          id: 22, name: "冬至", season: "winter", order: "第四個節氣", approx: "約 12/21–12/22", start: [12, 21], icon: "❄️",
+          phrase: ["把節奏放慢半拍", "讓熱氣先陪你坐一下"],
+          quote: "一年裡黑夜最長的一天，過了今晚白天就慢慢回來。不用急著許大願，先把今天這杯喝好。",
+          beanId: 7, bottles: [65, 46], plainNotes: ["仙草（實品草本回甘・無對應瓶號）"],
+          tip: "先一口熱黑咖啡暖口，再含化 85% 黑巧 3–5 分鐘，可可脂化開後，草莓無花果香會慢慢出來。",
+          meters: [4, 1, 5, 4],
+          habit: "今天晚上早點吃、吃溫熱簡單一點，早點休息就是最好的照顧。"
+        },
+        {
+          id: 23, name: "小寒", season: "winter", order: "第五個節氣", approx: "約 1/05–1/07", start: [1, 5], icon: "🌬️",
+          phrase: ["冷風裡的小確幸", "藏在烤堅果香氣裡"],
+          quote: "最冷的時候快到了，記得把步調收穩。一杯帶烤榛果與水果尾韻的咖啡，能把心暖起來。",
+          beanId: 5, bottles: [55, 8], plainNotes: ["烤榛果香氣較明顯"],
+          tip: "先聞 #55 榛子香瓶再喝咖啡，接著含半片 85% 黑巧，感受香氣從堅果走到可可果乾。",
+          meters: [4, 3, 3, 3],
+          habit: "早上別空腹猛灌超冰飲，先喝幾口溫水再享受咖啡。"
+        },
+        {
+          id: 24, name: "大寒", season: "winter", order: "第六個節氣", approx: "約 1/20–1/21", start: [1, 20], icon: "🍵",
+          phrase: ["把舊年好好收尾", "明年再一起聞新香"],
+          quote: "二十四節氣走到最後一格，也是準備重新發芽的前夕。整理好自己，慢一點沒關係。",
+          beanId: 4, bottles: [55, 18], plainNotes: ["水果軟糖（實品甜感）"],
+          tip: "用黑蜜的圓潤堅果甜收尾這一年，搭上 85% 低糖黑巧，溫潤不膩剛剛好。",
+          meters: [4, 3, 3, 2],
+          habit: "把今年陪你走過的小物件整理乾淨，安心準備迎接立春。"
+        }
+      ];
+
+      // Build reverse map: bottle id -> solar terms referencing it
+      const BOTTLE_USAGE = {};
+      TERMS.forEach(t => {
+        t.bottles.forEach(bid => {
+          if (!BOTTLE_USAGE[bid]) BOTTLE_USAGE[bid] = [];
+          BOTTLE_USAGE[bid].push(t.name);
+        });
+      });
+
+      // State
+      const STORAGE_KEY_CHECKS = "xd_solar_aroma_checks_v1";
+      const STORAGE_KEY_HISTORY = "xd_solar_aroma_history_v1";
+
+      let deck = [];
+      let currentTerm = TERMS[21]; // Default 冬至
+      let isFlipped = false;
+      let isRitualRunning = false;
+      let ritualTimers = [];
+      let historyIds = loadJSON(STORAGE_KEY_HISTORY, []);
+      let checksMap = loadJSON(STORAGE_KEY_CHECKS, {});
+      let activeAromaCat = "全部";
+
+      // DOM elements
+      const $ = id => document.getElementById(id);
+      const els = {
+        tabBtns: document.querySelectorAll(".tab-btn"),
+        panelCards: $("panelCards"),
+        panelAroma: $("panelAroma"),
+        btnQuickDraw: $("btnQuickDraw"),
+        btnBloomRitual: $("btnBloomRitual"),
+        btnTodayTerm: $("btnTodayTerm"),
+        btnShuffle: $("btnShuffle"),
+        btnFlip: $("btnFlip"),
+        btnCopyShare: $("btnCopyShare"),
+        btnClearHistory: $("btnClearHistory"),
+        btnToggleAllTerms: $("btnToggleAllTerms"),
+        statusText: $("statusText"),
+        ritualStage: $("ritualStage"),
+        beanEls: [$("bean0"), $("bean1"), $("bean2")],
+        breathFill: $("breathFill"),
+        ritualCaption: $("ritualCaption"),
+        card: $("card"),
+        cardIndex: $("cardIndex"),
+        cardSeasonTag: $("cardSeasonTag"),
+        cardIcon: $("cardIcon"),
+        cardName: $("cardName"),
+        cardDate: $("cardDate"),
+        cardPhrase: $("cardPhrase"),
+        cardFrontAromas: $("cardFrontAromas"),
+        cardFrontBean: $("cardFrontBean"),
+        cardFrontSub: $("cardFrontSub"),
+        backTitle: $("backTitle"),
+        backSubtitle: $("backSubtitle"),
+        backIcon: $("backIcon"),
+        backVerticalTag: $("backVerticalTag"),
+        backQuote: $("backQuote"),
+        backBeanPrice: $("backBeanPrice"),
+        backBeanName: $("backBeanName"),
+        backBeanMeta: $("backBeanMeta"),
+        backGeishaNote: $("backGeishaNote"),
+        backBottleList: $("backBottleList"),
+        backPairingTip: $("backPairingTip"),
+        backMeters: $("backMeters"),
+        backCheckRow: $("backCheckRow"),
+        backHabit: $("backHabit"),
+        backFoot: $("backFoot"),
+        historyList: $("historyList"),
+        termsGrid: $("termsGrid"),
+        aromaSearch: $("aromaSearch"),
+        aromaCatChips: $("aromaCatChips"),
+        aromaGrid: $("aromaGrid"),
+        faultDetails: $("faultDetails"),
+        faultGrid: $("faultGrid"),
+        toast: $("toast")
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch {
+          // Ignore storage quota errors in private browsing
+        }
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("is-show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => els.toast.classList.remove("is-show"), 2400);
+      }
+
+      function shuffleDeck() {
+        deck = [...TERMS].sort(() => Math.random() - 0.5);
+      }
+
+      function drawNextTerm() {
+        if (deck.length === 0) shuffleDeck();
+        let next = deck.pop();
+        if (next.id === currentTerm.id && deck.length > 0) {
+          deck.unshift(next);
+          next = deck.pop();
+        }
+        return next;
+      }
+
+      // Compute current solar term from today's date (approx boundaries)
+      function getTodaySolarTerm() {
+        const now = new Date();
+        const mmdd = (now.getMonth() + 1) * 100 + now.getDate();
+        // Sorted by calendar order: 小寒(105) -> 大寒(120) -> 立春(203) -> ... -> 冬至(1221)
+        const sorted = [...TERMS].sort((a, b) => (a.start[0] * 100 + a.start[1]) - (b.start[0] * 100 + b.start[1]));
+        let chosen = sorted[sorted.length - 1]; // Default 冬至 for Jan 1–4
+        for (const t of sorted) {
+          if (mmdd >= t.start[0] * 100 + t.start[1]) {
+            chosen = t;
+          }
+        }
+        return chosen;
+      }
+
+      // Clean up ritual stage (fixes the bug where settled coins lingered after quick draw!)
+      function resetRitualStage() {
+        ritualTimers.forEach(t => clearTimeout(t));
+        ritualTimers = [];
+        isRitualRunning = false;
+        els.ritualStage.classList.remove("is-visible");
+        els.beanEls.forEach(b => b.classList.remove("is-spinning"));
+        els.breathFill.style.width = "0%";
+        els.btnQuickDraw.disabled = false;
+        els.btnBloomRitual.disabled = false;
+        els.btnTodayTerm.disabled = false;
+        els.btnShuffle.disabled = false;
+      }
+
+      function setFlipped(next) {
+        isFlipped = next;
+        els.card.classList.toggle("is-flipped", isFlipped);
+        els.btnFlip.textContent = isFlipped ? "↺ 回到正面" : "↻ 翻看背面";
+        if (isFlipped) {
+          const backInner = document.querySelector("#cardBack .card-inner");
+          if (backInner) backInner.scrollTop = 0;
+        }
+      }
+
+      function renderCard(term) {
+        currentTerm = term;
+        const theme = SEASON_THEMES[term.season];
+        const bean = BEANS[term.beanId];
+
+        // Update CSS theme variables
+        const root = document.documentElement.style;
+        root.setProperty("--front-top", theme.top);
+        root.setProperty("--front-bottom", theme.bottom);
+        root.setProperty("--card-accent", theme.accent);
+        root.setProperty("--card-tag-bg", theme.tagBg);
+        root.setProperty("--card-tag-ink", theme.tagInk);
+
+        // Front face
+        els.cardIndex.textContent = `${String(term.id).padStart(2, "0")} / 24`;
+        els.cardSeasonTag.textContent = `${theme.label}・${term.order}`;
+        els.cardIcon.textContent = term.icon;
+        els.cardName.textContent = term.name;
+        els.cardDate.textContent = `公曆${term.approx}`;
+        els.cardPhrase.innerHTML = `${term.phrase[0]}<br />${term.phrase[1]}`;
+
+        // Front aroma pills (real bottle IDs)
+        els.cardFrontAromas.innerHTML = term.bottles
+          .map(bid => {
+            const b = AROMA_MAP[bid];
+            return b ? `<span class="aroma-chip">#${b.id} ${b.zh}</span>` : "";
+          })
+          .join("");
+
+        els.cardFrontBean.textContent = `配｜#${bean.id} ${bean.short}`;
+        els.cardFrontSub.textContent = `${bean.roast}・${bean.notes}`;
+
+        // Back face (dynamic vertical tag fixes friend's static bug!)
+        els.backTitle.textContent = `${String(term.id).padStart(2, "0")}・${term.name}`;
+        els.backSubtitle.textContent = `公曆${term.approx}｜${theme.label}・${theme.paletteName}`;
+        els.backIcon.textContent = term.icon;
+        els.backVerticalTag.textContent = `${term.name}・慢食`;
+        els.backQuote.textContent = term.quote;
+
+        // Bean section
+        els.backBeanPrice.textContent = `$${bean.price} / 半磅`;
+        els.backBeanName.innerHTML = `<strong>#${bean.id} ${bean.name}</strong>`;
+        els.backBeanMeta.textContent = `產地：${bean.origin}｜烘焙：${bean.roast}｜風味：${bean.notes}`;
+        if (bean.geishaOnly) {
+          els.backGeishaNote.hidden = false;
+          els.backGeishaNote.textContent = "※ #10 白蜜藝伎留作高階純手沖品飲，不上巧克力搭配高階組。";
+        } else {
+          els.backGeishaNote.hidden = true;
+        }
+
+        // Aroma bottle list (clickable jump to tab 2!)
+        const bottleButtons = term.bottles.map(bid => {
+          const b = AROMA_MAP[bid];
+          if (!b) return "";
+          return `<button type="button" class="bottle-link" data-jump-bottle="${b.id}">#${b.id} ${b.zh} <span style="opacity:.7;font-size:11.5px;">${b.en}</span></button>`;
+        });
+        // Add chocolate real dried strawberry note if not already listed
+        if (!term.bottles.includes(16)) {
+          bottleButtons.push(`<button type="button" class="bottle-link" data-jump-bottle="16" title="黑巧內含真實草莓凍乾">🍫 #16 草莓 <span style="opacity:.7;font-size:11.5px;">黑巧果乾</span></button>`);
+        }
+        const plainNotes = term.plainNotes.map(n => `<span class="bottle-plain">${n}</span>`);
+        // Real fig note in chocolate (not in 80 bottles list)
+        plainNotes.push(`<span class="bottle-plain">無花果乾（黑巧實品・無瓶號）</span>`);
+        els.backBottleList.innerHTML = [...bottleButtons, ...plainNotes].join("");
+
+        // Pairing & sensory meters (inspired by plain-language tasting notes)
+        els.backPairingTip.textContent = term.tip;
+        const meterLabels = ["堅果核果調", "花香莓果酸", "咖啡烘焙調", "單寧微澀感"];
+        const meterText = ["輕", "淡", "中", "明顯", "厚"];
+        els.backMeters.innerHTML = term.meters
+          .map((val, idx) => `
+            <div class="meter-item">
+              <label><span>${meterLabels[idx]}</span><span>${meterText[val - 1]}</span></label>
+              <div class="meter-bar"><span style="width:${val * 20}%"></span></div>
+            </div>
+          `)
+          .join("");
+
+        // Interactive checklist (saved locally)
+        const checkItems = [
+          ...term.bottles.map(bid => ({ key: `b${bid}`, label: `聞到 #${bid} ${AROMA_MAP[bid].zh}` })),
+          { key: "tannin", label: "有微澀單寧感" },
+          { key: "melt", label: "慢慢含化 3-5 分" },
+          { key: "habit", label: "完成今日小習慣" }
+        ];
+        const saved = checksMap[term.id] || {};
+        els.backCheckRow.innerHTML = checkItems
+          .map(item => {
+            const checked = Boolean(saved[item.key]);
+            return `
+              <label class="check-chip ${checked ? "is-checked" : ""}">
+                <input type="checkbox" data-check-key="${item.key}" ${checked ? "checked" : ""} />
+                <span>${checked ? "✓ " : ""}${item.label}</span>
+              </label>
+            `;
+          })
+          .join("");
+
+        // Habit & Footer
+        els.backHabit.textContent = term.habit;
+        els.backFoot.textContent = `${theme.paletteName}｜${term.name} × 翔頂現役熟豆 #${bean.id} × 80 號聞香瓶`;
+
+        const backInner = document.querySelector("#cardBack .card-inner");
+        if (backInner) backInner.scrollTop = 0;
+
+        // Update active states in history & overview
+        renderHistory();
+        updateTermsGridActive();
+      }
+
+      function addHistory(termId) {
+        historyIds = [termId, ...historyIds.filter(id => id !== termId)].slice(0, 12);
+        saveJSON(STORAGE_KEY_HISTORY, historyIds);
+        renderHistory();
+      }
+
+      function renderHistory() {
+        if (!historyIds.length) {
+          els.historyList.innerHTML = `<p class="history-empty">尚未抽卡，點上面「一鍵抽卡」或「今日當令節氣」開始。</p>`;
+          els.btnClearHistory.hidden = true;
+          return;
+        }
+        els.btnClearHistory.hidden = false;
+        els.historyList.innerHTML = historyIds
+          .map(id => {
+            const t = TERMS.find(x => x.id === id);
+            if (!t) return "";
+            const active = t.id === currentTerm.id ? "is-active" : "";
+            return `<button type="button" class="history-pill ${active}" data-term-id="${t.id}">${String(t.id).padStart(2, "0")}. ${t.name}</button>`;
+          })
+          .join("");
+      }
+
+      function renderTermsGrid() {
+        const todayId = getTodaySolarTerm().id;
+        els.termsGrid.innerHTML = TERMS.map(t => {
+          const bean = BEANS[t.beanId];
+          const isToday = t.id === todayId;
+          return `
+            <button type="button" class="term-tile ${t.id === currentTerm.id ? "is-current" : ""}" data-term-id="${t.id}">
+              <div class="term-tile-top">
+                <span>${String(t.id).padStart(2, "0")}・${SEASON_THEMES[t.season].label}</span>
+                <span>${isToday ? "當令" : t.icon}</span>
+              </div>
+              <div class="term-tile-name serif">${t.name}</div>
+              <div class="term-tile-bean">#${bean.id} ${bean.short}</div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function updateTermsGridActive() {
+        els.termsGrid.querySelectorAll(".term-tile").forEach(btn => {
+          btn.classList.toggle("is-current", Number(btn.dataset.termId) === currentTerm.id);
+        });
+      }
+
+      // Quick Draw
+      function handleQuickDraw() {
+        resetRitualStage();
+        const next = drawNextTerm();
+        setFlipped(false);
+        renderCard(next);
+        addHistory(next.id);
+        els.statusText.textContent = `抽到第 ${next.id} 格「${next.name}」，點一下牌卡翻面看配對。`;
+      }
+
+      // Today's Solar Term
+      function handleTodayTerm() {
+        resetRitualStage();
+        const todayTerm = getTodaySolarTerm();
+        setFlipped(false);
+        renderCard(todayTerm);
+        addHistory(todayTerm.id);
+        els.statusText.textContent = `依今天日期對應當令節氣：「${todayTerm.name}」（約略區間，精確時刻依氣象署公告）。`;
+      }
+
+      // Pour-over Bloom Ritual (replaces coin toss)
+      function handleBloomRitual() {
+        if (isRitualRunning) return;
+        resetRitualStage();
+        isRitualRunning = true;
+        setFlipped(false);
+
+        els.btnQuickDraw.disabled = true;
+        els.btnBloomRitual.disabled = true;
+        els.btnTodayTerm.disabled = true;
+        els.btnShuffle.disabled = true;
+
+        els.ritualStage.classList.add("is-visible");
+        els.beanEls.forEach((b, i) => {
+          b.textContent = ["醒", "悶", "萃"][i];
+          b.classList.add("is-spinning");
+        });
+        els.statusText.textContent = "悶蒸呼吸中…先讓肩膀鬆下來";
+        els.ritualCaption.textContent = "吸氣（4 秒），聞想像中的咖啡粉乾香…";
+        els.breathFill.style.width = "10%";
+
+        ritualTimers.push(setTimeout(() => {
+          els.breathFill.style.width = "48%";
+          els.ritualCaption.textContent = "慢吐氣，等粉層慢慢鼓起來…";
+        }, 1200));
+
+        ritualTimers.push(setTimeout(() => {
+          els.breathFill.style.width = "82%";
+          els.beanEls[0].classList.remove("is-spinning");
+          els.beanEls[0].textContent = "香";
+        }, 2500));
+
+        ritualTimers.push(setTimeout(() => {
+          els.beanEls[1].classList.remove("is-spinning");
+          els.beanEls[1].textContent = "暖";
+          els.breathFill.style.width = "95%";
+        }, 3200));
+
+        ritualTimers.push(setTimeout(() => {
+          const next = drawNextTerm();
+          els.beanEls[2].classList.remove("is-spinning");
+          els.beanEls[2].textContent = "甘";
+          els.breathFill.style.width = "100%";
+          renderCard(next);
+          addHistory(next.id);
+          els.ritualCaption.textContent = `完成！為你沖出今天的「${next.name}」`;
+          els.statusText.textContent = `悶蒸完成：${next.name}・配 #${BEANS[next.beanId].id} ${BEANS[next.beanId].short}`;
+          isRitualRunning = false;
+          els.btnQuickDraw.disabled = false;
+          els.btnBloomRitual.disabled = false;
+          els.btnTodayTerm.disabled = false;
+          els.btnShuffle.disabled = false;
+        }, 3900));
+      }
+
+      function handleShuffle() {
+        resetRitualStage();
+        shuffleDeck();
+        els.statusText.textContent = "24 張節氣牌已重新洗好，隨時抽一張。";
+        showToast("已重新洗牌（保留抽卡紀錄）");
+      }
+
+      // Copy share text
+      async function handleCopyShare() {
+        const bean = BEANS[currentTerm.beanId];
+        const bottleStr = currentTerm.bottles.map(id => `#${id} ${AROMA_MAP[id].zh}`).join("、");
+        const text = [
+          `【翔頂・二十四節氣追香慢食卡】`,
+          `今天抽到：${currentTerm.icon} ${currentTerm.name}（${SEASON_THEMES[currentTerm.season].label}・${currentTerm.approx}）`,
+          `「${currentTerm.phrase[0]}，${currentTerm.phrase[1]}」`,
+          `推薦熟豆：#${bean.id} ${bean.short}（${bean.notes}｜$${bean.price}/半磅）`,
+          `對照聞香瓶：${bottleStr}`,
+          `慢食小提醒：${currentTerm.habit}`,
+          `（85% 黑巧 18g｜2.8g 糖｜98.2 大卡｜含化 3–5 分鐘；15 歲以下、孕哺、服抗凝血藥 Warfarin 及對堅果芒果乳製品過敏者不宜）`
+        ].join("\n");
+
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("已複製今日小卡文字，可直接貼給朋友");
+        } catch {
+          // Fallback for iOS / non-HTTPS local file
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("已複製今日小卡文字");
+        }
+      }
+
+      // Tab switcher
+      function switchTab(tabName) {
+        els.tabBtns.forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        els.panelCards.classList.toggle("active", tabName === "cards");
+        els.panelAroma.classList.toggle("active", tabName === "aroma");
+      }
+
+      // Aroma 80 Lookup rendering
+      const aromaCats = ["全部", "白葡萄酒果香", "紅葡萄酒果香", "花香", "植物香", "橡木桶陳年", "晚摘與陳年", "礦物質", "酵母", "乳酸發酵"];
+
+      function renderAromaCatChips() {
+        els.aromaCatChips.innerHTML = aromaCats
+          .map(cat => `<button type="button" class="cat-chip ${cat === activeAromaCat ? "active" : ""}" data-cat="${cat}">${cat}</button>`)
+          .join("");
+      }
+
+      function renderAromaCard(item) {
+        const usage = BOTTLE_USAGE[item.id] || [];
+        const usageHtml = usage.length
+          ? `<div class="aroma-used-in">${usage.slice(0, 4).map(u => `<span class="used-tag">${u}</span>`).join("")}${usage.length > 4 ? `<span class="used-tag">+${usage.length - 4}</span>` : ""}</div>`
+          : "";
+        return `
+          <article class="aroma-card ${item.fault ? "is-fault" : ""}" id="aroma-bottle-${item.id}">
+            <div class="aroma-card-top">
+              <span class="aroma-num">#${item.id}</span>
+              <span class="aroma-cat">${item.sub || item.cat}</span>
+            </div>
+            <div class="aroma-zh">${item.zh}${item.note ? ` <span style="font-size:11.5px;color:var(--muted);font-weight:400;">(${item.note})</span>` : ""}</div>
+            <div class="aroma-en">${item.en}</div>
+            ${usageHtml}
+          </article>
+        `;
+      }
+
+      function renderAromaGrids() {
+        const q = els.aromaSearch.value.trim().toLowerCase();
+        const positives = AROMA_80.filter(item => {
+          if (item.fault) return false;
+          if (activeAromaCat !== "全部" && item.cat !== activeAromaCat) return false;
+          if (!q) return true;
+          return (
+            String(item.id) === q.replace("#", "") ||
+            String(item.id).includes(q) ||
+            item.zh.toLowerCase().includes(q) ||
+            item.en.toLowerCase().includes(q) ||
+            item.cat.toLowerCase().includes(q) ||
+            item.sub.toLowerCase().includes(q)
+          );
+        });
+
+        els.aromaGrid.innerHTML = positives.length
+          ? positives.map(renderAromaCard).join("")
+          : `<p style="grid-column:1/-1;color:var(--muted);text-align:center;margin:16px 0;">找不到符合「${els.aromaSearch.value}」的正向聞香瓶，可以試試搜尋 1–70 號或下方瑕疵小學堂。</p>`;
+
+        const faults = AROMA_80.filter(item => {
+          if (!item.fault) return false;
+          if (!q) return true;
+          return (
+            String(item.id).includes(q.replace("#", "")) ||
+            item.zh.toLowerCase().includes(q) ||
+            item.en.toLowerCase().includes(q) ||
+            item.sub.toLowerCase().includes(q)
+          );
+        });
+        els.faultGrid.innerHTML = faults.map(renderAromaCard).join("");
+        if (q && faults.length > 0 && positives.length === 0) {
+          els.faultDetails.open = true;
+        }
+      }
+
+      function jumpToBottle(bottleId) {
+        activeAromaCat = "全部";
+        els.aromaSearch.value = "";
+        renderAromaCatChips();
+        renderAromaGrids();
+        switchTab("aroma");
+        setTimeout(() => {
+          const target = document.getElementById(`aroma-bottle-${bottleId}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+            document.querySelectorAll(".aroma-card.is-highlighted").forEach(el => el.classList.remove("is-highlighted"));
+            target.classList.add("is-highlighted");
+            clearTimeout(jumpToBottle._t);
+            jumpToBottle._t = setTimeout(() => target.classList.remove("is-highlighted"), 4200);
+          }
+        }, 80);
+      }
+
+      // Event listeners
+      els.tabBtns.forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      els.btnQuickDraw.addEventListener("click", handleQuickDraw);
+      els.btnBloomRitual.addEventListener("click", handleBloomRitual);
+      els.btnTodayTerm.addEventListener("click", handleTodayTerm);
+      els.btnShuffle.addEventListener("click", handleShuffle);
+      els.btnFlip.addEventListener("click", () => setFlipped(!isFlipped));
+      els.btnCopyShare.addEventListener("click", handleCopyShare);
+
+      // Card click (avoid flipping when clicking bottle links or checkboxes on the back)
+      els.card.addEventListener("click", ev => {
+        if (ev.target.closest(".bottle-link") || ev.target.closest(".check-chip") || ev.target.closest("input")) {
+          return;
+        }
+        setFlipped(!isFlipped);
+      });
+
+      els.card.addEventListener("keydown", ev => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          if (ev.target.closest(".bottle-link") || ev.target.closest(".check-chip")) return;
+          ev.preventDefault();
+          setFlipped(!isFlipped);
+        }
+      });
+
+      // Delegated clicks inside card back
+      els.backBottleList.addEventListener("click", ev => {
+        const btn = ev.target.closest("[data-jump-bottle]");
+        if (!btn) return;
+        ev.stopPropagation();
+        jumpToBottle(Number(btn.dataset.jumpBottle));
+      });
+
+      els.backCheckRow.addEventListener("change", ev => {
+        const input = ev.target.closest("input[data-check-key]");
+        if (!input) return;
+        const key = input.dataset.checkKey;
+        if (!checksMap[currentTerm.id]) checksMap[currentTerm.id] = {};
+        checksMap[currentTerm.id][key] = input.checked;
+        saveJSON(STORAGE_KEY_CHECKS, checksMap);
+
+        const chip = input.closest(".check-chip");
+        chip.classList.toggle("is-checked", input.checked);
+        const span = chip.querySelector("span");
+        const cleanLabel = span.textContent.replace(/^✓\s*/, "");
+        span.textContent = input.checked ? `✓ ${cleanLabel}` : cleanLabel;
+      });
+
+      // History clicks & clear
+      els.historyList.addEventListener("click", ev => {
+        const btn = ev.target.closest("[data-term-id]");
+        if (!btn) return;
+        resetRitualStage();
+        const found = TERMS.find(t => t.id === Number(btn.dataset.termId));
+        if (found) {
+          setFlipped(false);
+          renderCard(found);
+          els.statusText.textContent = `切換回「${found.name}」`;
+        }
+      });
+
+      els.btnClearHistory.addEventListener("click", () => {
+        historyIds = [];
+        saveJSON(STORAGE_KEY_HISTORY, historyIds);
+        renderHistory();
+        showToast("已清除抽卡紀錄");
+      });
+
+      // Toggle 24 terms overview
+      els.btnToggleAllTerms.addEventListener("click", () => {
+        const willOpen = els.termsGrid.hidden;
+        els.termsGrid.hidden = !willOpen;
+        els.btnToggleAllTerms.setAttribute("aria-expanded", String(willOpen));
+        els.btnToggleAllTerms.textContent = willOpen ? "收合 24 張總覽 ▴" : "展開全部 24 張 ▾";
+      });
+
+      els.termsGrid.addEventListener("click", ev => {
+        const btn = ev.target.closest("[data-term-id]");
+        if (!btn) return;
+        resetRitualStage();
+        const found = TERMS.find(t => t.id === Number(btn.dataset.termId));
+        if (found) {
+          setFlipped(false);
+          renderCard(found);
+          addHistory(found.id);
+          els.statusText.textContent = `已開啟「${found.name}」，點一下牌卡翻面看配對。`;
+          els.card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      // Aroma lookup filters
+      els.aromaCatChips.addEventListener("click", ev => {
+        const btn = ev.target.closest("[data-cat]");
+        if (!btn) return;
+        activeAromaCat = btn.dataset.cat;
+        renderAromaCatChips();
+        renderAromaGrids();
+      });
+
+      els.aromaSearch.addEventListener("input", renderAromaGrids);
+
+      // Init
+      shuffleDeck();
+      renderTermsGrid();
+      renderAromaCatChips();
+      renderAromaGrids();
+      const initTerm = getTodaySolarTerm();
+      renderCard(initTerm);
+      els.statusText.textContent = `已為您亮出今天當令節氣「${initTerm.name}」｜點牌卡翻面或按上方按鈕抽新卡`;
+    })();
+  </script>
+</body>
+</html>
